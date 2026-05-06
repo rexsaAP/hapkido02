@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hapkido Kubu Raya | Beranda</title>
+    <meta name="description" content="Website resmi Hapkido Kubu Raya. Seni bela diri Korea di Kalimantan Barat.">
+    <style>
+        /* ========== GLOBAL STYLE (SAMA UNTUK SEMUA HALAMAN) ========== */
+        :root {
+            --red: #b71c1c;
+            --red-dark: #7f0000;
+            --red-light: #f05545;
+            --black: #1a1a1a;
+            --dark-gray: #2c2c2c;
+            --white: #fafafa;
+            --gold: #c9a84c;
+            --gold-light: #e0c878;
+            --text: #e0e0e0;
+            --text-dark: #333;
+            --shadow-sm: 0 2px 8px rgba(0,0,0,0.15);
+            --shadow-md: 0 6px 20px rgba(0,0,0,0.25);
+            --shadow-lg: 0 12px 32px rgba(0,0,0,0.35);
+            --radius: 12px;
+            --radius-sm: 8px;
+            --transition: 0.3s ease;
+            --font-heading: 'Georgia', 'Times New Roman', serif;
+            --font-body: 'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif;
+        }
+        * { margin:0; padding:0; box-sizing:border-box; }
+        html { scroll-behavior:smooth; scroll-padding-top:80px; }
+        body {
+            font-family: var(--font-body);
+            background-color: var(--black);
+            color: var(--text);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+        .navbar {
+            position:fixed; top:0; left:0; width:100%; z-index:1000;
+            background: rgba(26,26,26,0.92); backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom:2px solid var(--red-dark);
+            transition: var(--transition); padding:0 20px;
+        }
+        .navbar.scrolled { background: rgba(20,20,20,0.97); box-shadow: var(--shadow-md); }
+        .navbar-inner {
+            max-width:1200px; margin:0 auto; display:flex; align-items:center;
+            justify-content:space-between; height:72px;
+        }
+        .nav-logo {
+            display:flex; align-items:center; gap:12px; text-decoration:none;
+            color:var(--white); font-weight:700; font-size:1.2rem; letter-spacing:0.5px;
+        }
+        .logo-icon {
+            width:44px; height:44px; background:var(--red); border-radius:50%;
+            display:flex; align-items:center; justify-content:center;
+            font-family:var(--font-heading); font-weight:bold; font-size:1.4rem;
+            color:#fff; flex-shrink:0; box-shadow:0 0 0 3px var(--red-dark), 0 0 16px rgba(183,28,28,0.5);
+        }
+        .nav-logo-text span {
+            display:block; font-size:0.7rem; color:var(--gold-light);
+            letter-spacing:2px; text-transform:uppercase;
+        }
+        .nav-links { display:flex; list-style:none; gap:6px; align-items:center; }
+        .nav-links a {
+            color:#ccc; text-decoration:none; padding:10px 16px; border-radius:6px;
+            transition:var(--transition); font-weight:500; font-size:0.95rem;
+            letter-spacing:0.3px; white-space:nowrap;
+        }
+        .nav-links a:hover, .nav-links a.active { color:#fff; background:rgba(183,28,28,0.25); }
+        .nav-links a.btn-nav {
+            background:var(--red); color:#fff; padding:10px 20px;
+            border-radius:20px; font-weight:600; letter-spacing:0.5px;
+        }
+        .nav-links a.btn-nav:hover { background:var(--red-light); box-shadow:0 0 20px rgba(183,28,28,0.5); }
+        .hamburger { display:none; flex-direction:column; cursor:pointer; gap:6px; padding:8px; background:none; border:none; }
+        .hamburger span { width:28px; height:3px; background:#fff; border-radius:3px; transition:var(--transition); }
+        .hamburger.active span:nth-child(1) { transform:rotate(45deg) translate(6px,6px); }
+        .hamburger.active span:nth-child(2) { opacity:0; }
+        .hamburger.active span:nth-child(3) { transform:rotate(-45deg) translate(6px,-6px); }
+
+        .hero {
+            min-height:100vh; display:flex; align-items:center; justify-content:center;
+            background: linear-gradient(160deg, #0d0d0d 0%, #1a0a0a 40%, #1a1a1a 100%);
+            position:relative; overflow:hidden; text-align:center; padding:100px 20px 80px;
+        }
+        .hero::before {
+            content:''; position:absolute; top:-50%; left:-50%; width:200%; height:200%;
+            background: radial-gradient(ellipse at center, rgba(183,28,28,0.08) 0%, transparent 60%),
+                        radial-gradient(ellipse at 30% 70%, rgba(201,168,76,0.05) 0%, transparent 50%);
+            animation:heroPulse 8s ease-in-out infinite;
+        }
+        @keyframes heroPulse { 0%,100% { transform:scale(1); opacity:1; } 50% { transform:scale(1.06); opacity:0.8; } }
+        .hero-content { position:relative; z-index:2; max-width:800px; }
+        .hero-badge {
+            display:inline-block; background:rgba(183,28,28,0.2); border:1px solid var(--red);
+            color:var(--gold-light); padding:8px 20px; border-radius:20px; font-size:0.85rem;
+            letter-spacing:3px; text-transform:uppercase; margin-bottom:24px;
+            animation:fadeInUp 0.8s ease;
+        }
+        .hero h1 {
+            font-family:var(--font-heading); font-size:clamp(2.5rem,6vw,4.5rem);
+            font-weight:900; color:#fff; line-height:1.15; margin-bottom:16px;
+            animation:fadeInUp 0.8s ease 0.15s both; text-shadow:0 4px 30px rgba(0,0,0,0.6);
+        }
+        .hero h1 .accent {
+            color:var(--red-light); display:block; font-size:0.5em;
+            letter-spacing:6px; text-transform:uppercase; margin-bottom:4px;
+        }
+        .hero p { font-size:1.15rem; color:#bbb; max-width:600px; margin:0 auto 32px; animation:fadeInUp 0.8s ease 0.3s both; }
+        .hero-buttons { display:flex; gap:16px; flex-wrap:wrap; justify-content:center; animation:fadeInUp 0.8s ease 0.45s both; }
+        .btn {
+            display:inline-block; padding:14px 28px; border-radius:30px; font-weight:600;
+            letter-spacing:0.5px; text-decoration:none; transition:var(--transition);
+            cursor:pointer; border:none; font-size:0.95rem;
+        }
+        .btn-primary { background:var(--red); color:#fff; box-shadow:0 4px 16px rgba(183,28,28,0.4); }
+        .btn-primary:hover { background:var(--red-light); box-shadow:0 6px 24px rgba(183,28,28,0.6); transform:translateY(-2px); }
+        .btn-outline { background:transparent; color:#fff; border:2px solid #555; }
+        .btn-outline:hover { border-color:var(--gold-light); color:var(--gold-light); transform:translateY(-2px); }
+        .btn-gold { background:var(--gold); color:#1a1a1a; font-weight:700; }
+        .btn-gold:hover { background:var(--gold-light); box-shadow:0 6px 20px rgba(201,168,76,0.5); transform:translateY(-2px); }
+        @keyframes fadeInUp { from { opacity:0; transform:translateY(30px); } to { opacity:1; transform:translateY(0); } }
+
+        .section { padding:80px 20px; }
+        .section-dark { background: var(--dark-gray); }
+        .container { max-width:1100px; margin:0 auto; }
+        .section-header { text-align:center; margin-bottom:56px; }
+        .section-header .label { display:inline-block; color:var(--gold-light); letter-spacing:3px; text-transform:uppercase; font-size:0.8rem; margin-bottom:8px; }
+        .section-header h2 { font-family:var(--font-heading); font-size:clamp(1.8rem,3.5vw,2.6rem); color:#fff; margin-bottom:12px; position:relative; }
+        .section-header h2::after { content:''; display:block; width:60px; height:3px; background:var(--red); margin:14px auto 0; border-radius:3px; }
+        .section-header p { color:#aaa; max-width:550px; margin:0 auto; }
+
+        .footer {
+            background:#0d0d0d; padding:48px 20px 24px; border-top:2px solid #222;
+            text-align:center;
+        }
+        .footer .footer-logo { font-family:var(--font-heading); color:#fff; font-size:1.5rem; margin-bottom:8px; }
+        .footer .footer-sub { color:var(--gold-light); letter-spacing:2px; font-size:0.8rem; margin-bottom:20px; }
+        .footer .footer-links { display:flex; flex-wrap:wrap; justify-content:center; gap:20px; list-style:none; margin-bottom:20px; }
+        .footer .footer-links a { color:#888; text-decoration:none; font-size:0.9rem; }
+        .footer .footer-links a:hover { color:#fff; }
+        .footer .copyright { color:#555; font-size:0.8rem; }
+
+        @media (max-width:768px) {
+            .nav-links {
+                position:fixed; top:0; right:-100%; width:280px; height:100vh;
+                background:#1a1a1a; flex-direction:column; padding:100px 24px 40px;
+                gap:4px; transition:var(--transition); box-shadow:var(--shadow-lg);
+                border-left:2px solid var(--red-dark);
+            }
+            .nav-links.open { right:0; }
+            .nav-links a { display:block; padding:14px 16px; font-size:1rem; border-radius:8px; }
+            .hamburger { display:flex; }
+            .hero h1 { font-size:2rem; }
+            .hero-buttons { flex-direction:column; align-items:center; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="navbar-inner">
+            <a href="index.html" class="nav-logo">
+                <div class="logo-icon">合</div>
+                <div>Hapkido <span>Kubu Raya</span></div>
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html" class="active">Beranda</a></li>
+                <li><a href="tentang.html">Tentang Kami</a></li>
+                <li><a href="berita.html">Berita</a></li>
+                <li><a href="dojang.html">Daftar Dojang</a></li>
+                <li><a href="kontak.html" class="btn-nav">Kontak</a></li>
+            </ul>
+            <button class="hamburger" id="hamburger" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">Kubu Raya • Kalimantan Barat</div>
+            <h1><span class="accent">HAPKIDO</span> Kubu Raya</h1>
+            <p>Seni bela diri Korea yang memadukan teknik lemparan, kuncian, tendangan, dan pukulan. Bergabunglah bersama kami untuk melatih fisik, mental, dan disiplin diri.</p>
+            <div class="hero-buttons">
+                <a href="dojang.html" class="btn btn-primary">📍 Temukan Dojang Terdekat</a>
+                <a href="tentang.html" class="btn btn-outline">Tentang Kami</a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-logo">Hapkido Kubu Raya</div>
+        <div class="footer-sub">Harmoni • Energi • Jalan Hidup</div>
+        <ul class="footer-links">
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="tentang.html">Tentang Kami</a></li>
+            <li><a href="berita.html">Berita</a></li>
+            <li><a href="dojang.html">Daftar Dojang</a></li>
+            <li><a href="kontak.html">Kontak</a></li>
+        </ul>
+        <p class="copyright">&copy; 2026 Hapkido Kubu Raya. Kubu Raya, Kalimantan Barat.</p>
+    </footer>
+
+    <script>
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navLinks.classList.toggle('open');
+        });
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navLinks.classList.remove('open');
+            });
+        });
+    </script>
+</body>
+</html>

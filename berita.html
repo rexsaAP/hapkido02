@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Berita | Hapkido Kubu Raya</title>
+    <style>
+        /* Salin CSS lengkap dari index.html, lalu tambahkan style khusus berita di bawah ini */
+        /* --- COPY CSS UMUM DARI index.html DI SINI --- */
+        :root { --red: #b71c1c; --red-dark: #7f0000; --red-light: #f05545; --black: #1a1a1a; --dark-gray: #2c2c2c; --white: #fafafa; --gold: #c9a84c; --gold-light: #e0c878; --text: #e0e0e0; --shadow-sm: 0 2px 8px rgba(0,0,0,0.15); --shadow-md: 0 6px 20px rgba(0,0,0,0.25); --shadow-lg: 0 12px 32px rgba(0,0,0,0.35); --radius: 12px; --transition: 0.3s ease; --font-heading: 'Georgia', serif; --font-body: 'Segoe UI', sans-serif; }
+        * { margin:0; padding:0; box-sizing:border-box; } html { scroll-behavior:smooth; } body { font-family: var(--font-body); background: var(--black); color: var(--text); line-height:1.7; }
+        .navbar { position:fixed; width:100%; background: rgba(26,26,26,0.92); backdrop-filter:blur(16px); border-bottom:2px solid var(--red-dark); padding:0 20px; z-index:1000; }
+        .navbar-inner { max-width:1200px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; height:72px; }
+        .nav-logo { display:flex; align-items:center; gap:12px; text-decoration:none; color:#fff; font-weight:700; }
+        .logo-icon { width:44px; height:44px; background:var(--red); border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:var(--font-heading); font-size:1.4rem; }
+        .nav-links { display:flex; list-style:none; gap:6px; }
+        .nav-links a { color:#ccc; text-decoration:none; padding:10px 16px; border-radius:6px; font-weight:500; }
+        .nav-links a:hover, .nav-links a.active { color:#fff; background:rgba(183,28,28,0.25); }
+        .nav-links a.btn-nav { background:var(--red); color:#fff; border-radius:20px; }
+        .hamburger { display:none; flex-direction:column; gap:6px; background:none; border:none; }
+        .hamburger span { width:28px; height:3px; background:#fff; }
+        @media (max-width:768px) { .nav-links { position:fixed; right:-100%; top:0; width:280px; height:100vh; background:#1a1a1a; flex-direction:column; padding:100px 24px; } .nav-links.open { right:0; } .hamburger { display:flex; } }
+        .section { padding:80px 20px; } .container { max-width:1100px; margin:0 auto; }
+        .section-header { text-align:center; margin-bottom:56px; }
+        .section-header .label { color:var(--gold-light); letter-spacing:3px; text-transform:uppercase; }
+        .section-header h2 { font-family:var(--font-heading); color:#fff; font-size:2.2rem; margin-bottom:12px; }
+        .section-header h2::after { content:''; display:block; width:60px; height:3px; background:var(--red); margin:14px auto 0; }
+        .berita-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(300px,1fr)); gap:24px; }
+        .berita-card { background:#1e1e1e; border-radius:var(--radius); overflow:hidden; border:1px solid #2a2a2a; transition:var(--transition); }
+        .berita-card:hover { border-color:var(--red-dark); transform:translateY(-5px); box-shadow:var(--shadow-lg); }
+        .berita-img { height:200px; background:linear-gradient(135deg,#2a2a2a,#1a1a1a); display:flex; align-items:center; justify-content:center; font-size:3rem; position:relative; }
+        .berita-img .badge { position:absolute; top:12px; left:12px; background:var(--red); color:#fff; padding:5px 12px; border-radius:20px; font-size:0.75rem; }
+        .berita-body { padding:20px; } .berita-body .date { color:#888; font-size:0.8rem; margin-bottom:6px; }
+        .berita-body h3 { color:#fff; font-size:1.1rem; margin-bottom:10px; }
+        .berita-body p { color:#999; font-size:0.9rem; }
+        .read-more { display:inline-block; margin-top:12px; color:var(--red-light); font-weight:600; }
+        .footer { background:#0d0d0d; padding:48px 20px; text-align:center; border-top:2px solid #222; }
+        .footer-links { display:flex; justify-content:center; gap:20px; list-style:none; }
+        .footer-links a { color:#888; text-decoration:none; }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-inner">
+            <a href="index.html" class="nav-logo"><div class="logo-icon">合</div><div>Hapkido <span>Kubu Raya</span></div></a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="tentang.html">Tentang Kami</a></li>
+                <li><a href="berita.html" class="active">Berita</a></li>
+                <li><a href="dojang.html">Daftar Dojang</a></li>
+                <li><a href="kontak.html" class="btn-nav">Kontak</a></li>
+            </ul>
+            <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+        </div>
+    </nav>
+
+    <main style="padding-top:100px;">
+        <section class="section">
+            <div class="container">
+                <div class="section-header">
+                    <div class="label">Informasi Terkini</div>
+                    <h2>Berita & Artikel Terbaru</h2>
+                    <p>Ikuti perkembangan terbaru seputar Hapkido Kubu Raya dan dunia bela diri.</p>
+                </div>
+                <div class="berita-grid">
+                    <article class="berita-card">
+                        <div class="berita-img">🏆<span class="badge">Kejuaraan</span></div>
+                        <div class="berita-body">
+                            <div class="date">📅 28 April 2026</div>
+                            <h3>Atlet Hapkido Kubu Raya Raih 3 Medali Emas di Kejuaraan Nasional</h3>
+                            <p>Tim Hapkido Kubu Raya sukses membawa pulang tiga medali emas dari Kejuaraan Nasional Hapkido 2026 di Jakarta.</p>
+                            <span class="read-more">Baca Selengkapnya →</span>
+                        </div>
+                    </article>
+                    <article class="berita-card">
+                        <div class="berita-img">🥋<span class="badge">Seminar</span></div>
+                        <div class="berita-body">
+                            <div class="date">📅 15 Maret 2026</div>
+                            <h3>Seminar Teknik Lanjutan Bersama Grand Master dari Korea</h3>
+                            <p>Grand Master Kim hadir memberikan pelatihan teknik kuncian dan lemparan di dojang pusat.</p>
+                            <span class="read-more">Baca Selengkapnya →</span>
+                        </div>
+                    </article>
+                    <article class="berita-card">
+                        <div class="berita-img">🎓<span class="badge">Ujian</span></div>
+                        <div class="berita-body">
+                            <div class="date">📅 2 Februari 2026</div>
+                            <h3>20 Anggota Lulus Ujian Kenaikan Sabuk</h3>
+                            <p>Sebanyak 20 anggota berhasil menunjukkan teknik dan disiplin luar biasa selama pengujian.</p>
+                            <span class="read-more">Baca Selengkapnya →</span>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-logo">Hapkido Kubu Raya</div>
+        <ul class="footer-links">
+            <li><a href="index.html">Beranda</a></li><li><a href="tentang.html">Tentang</a></li><li><a href="berita.html">Berita</a></li><li><a href="dojang.html">Dojang</a></li><li><a href="kontak.html">Kontak</a></li>
+        </ul>
+        <p class="copyright">&copy; 2026 Hapkido Kubu Raya.</p>
+    </footer>
+    <script>
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+        hamburger.addEventListener('click', () => { hamburger.classList.toggle('active'); navLinks.classList.toggle('open'); });
+        navLinks.querySelectorAll('a').forEach(l => l.addEventListener('click', () => { hamburger.classList.remove('active'); navLinks.classList.remove('open'); }));
+    </script>
+</body>
+</html>

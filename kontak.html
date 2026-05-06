@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kontak | Hapkido Kubu Raya</title>
+    <style>
+        /* COPY CSS UMUM */
+        :root { --red: #b71c1c; --red-dark: #7f0000; --red-light: #f05545; --black: #1a1a1a; --dark-gray: #2c2c2c; --gold: #c9a84c; --gold-light: #e0c878; --text: #e0e0e0; --radius:12px; }
+        * { margin:0; padding:0; box-sizing:border-box; } body { font-family:'Segoe UI', sans-serif; background:var(--black); color:var(--text); }
+        .navbar { position:fixed; width:100%; background:rgba(26,26,26,0.92); backdrop-filter:blur(16px); border-bottom:2px solid var(--red-dark); }
+        .navbar-inner { max-width:1200px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; height:72px; }
+        .nav-logo { display:flex; align-items:center; gap:12px; color:#fff; text-decoration:none; font-weight:700; }
+        .logo-icon { width:44px; height:44px; background:var(--red); border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:Georgia,serif; }
+        .nav-links { display:flex; list-style:none; gap:6px; } .nav-links a { color:#ccc; text-decoration:none; padding:10px 16px; border-radius:6px; }
+        .nav-links a:hover, .nav-links a.active { color:#fff; background:rgba(183,28,28,0.25); }
+        .btn { display:inline-block; padding:14px 28px; border-radius:30px; font-weight:600; text-decoration:none; background:var(--red); color:#fff; }
+        .btn-gold { background:var(--gold); color:#1a1a1a; }
+        .section { padding:80px 20px; } .container { max-width:800px; margin:0 auto; text-align:center; }
+        h2 { font-family:Georgia,serif; color:#fff; font-size:2.2rem; margin-bottom:20px; }
+        p { color:#bbb; margin-bottom:18px; }
+        .footer { background:#0d0d0d; padding:48px 20px; text-align:center; } .footer-links { display:flex; justify-content:center; gap:20px; list-style:none; } .footer-links a { color:#888; text-decoration:none; }
+        @media(max-width:768px){ .nav-links { position:fixed; right:-100%; top:0; width:280px; height:100vh; background:#1a1a1a; flex-direction:column; padding:100px 24px; } .nav-links.open{right:0;} .hamburger{display:flex;} }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-inner">
+            <a href="index.html" class="nav-logo"><div class="logo-icon">合</div><div>Hapkido <span>Kubu Raya</span></div></a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Beranda</a></li><li><a href="tentang.html">Tentang Kami</a></li><li><a href="berita.html">Berita</a></li><li><a href="dojang.html">Daftar Dojang</a></li><li><a href="kontak.html" class="active btn-nav">Kontak</a></li>
+            </ul>
+            <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+        </div>
+    </nav>
+
+    <main style="padding-top:120px;">
+        <section class="section">
+            <div class="container">
+                <h2>Hubungi Kami</h2>
+                <p>Ingin bergabung atau memiliki pertanyaan? Silakan hubungi kami melalui WhatsApp atau kunjungi dojang terdekat.</p>
+                <p style="font-size:1.2rem; color:var(--gold-light);">📞 0812-3456-7890 (Sekretariat)</p>
+                <p>📍 Jl. Adi Sucipto No. 45, Sungai Raya, Kubu Raya</p>
+                <a href="https://wa.me/6281234567890" target="_blank" class="btn btn-gold" style="margin-top:20px;">💬 Chat via WhatsApp</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-logo">Hapkido Kubu Raya</div>
+        <ul class="footer-links"><li><a href="index.html">Beranda</a></li><li><a href="tentang.html">Tentang</a></li><li><a href="berita.html">Berita</a></li><li><a href="dojang.html">Dojang</a></li><li><a href="kontak.html">Kontak</a></li></ul>
+        <p class="copyright">&copy; 2026 Hapkido Kubu Raya.</p>
+    </footer>
+    <script>
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+        hamburger.addEventListener('click', () => { hamburger.classList.toggle('active'); navLinks.classList.toggle('open'); });
+        navLinks.querySelectorAll('a').forEach(l => l.addEventListener('click', () => { hamburger.classList.remove('active'); navLinks.classList.remove('open'); }));
+    </script>
+</body>
+</html>

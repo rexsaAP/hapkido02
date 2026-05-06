@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar Dojang | Hapkido Kubu Raya</title>
+    <style>
+        /* COPY CSS UMUM + style dojang (sama seperti sebelumnya, bisa diambil dari index.html lalu tambahkan .dojang-card dll.) */
+        :root { --red: #b71c1c; --red-dark: #7f0000; --red-light: #f05545; --black: #1a1a1a; --dark-gray: #2c2c2c; --gold: #c9a84c; --gold-light: #e0c878; --text: #e0e0e0; --radius:12px; --transition:0.3s; }
+        * { margin:0; padding:0; box-sizing:border-box; } body { font-family:'Segoe UI', sans-serif; background:var(--black); color:var(--text); }
+        .navbar { position:fixed; width:100%; background: rgba(26,26,26,0.92); backdrop-filter:blur(16px); border-bottom:2px solid var(--red-dark); padding:0 20px; }
+        .navbar-inner { max-width:1200px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; height:72px; }
+        .nav-logo { display:flex; align-items:center; gap:12px; color:#fff; text-decoration:none; font-weight:700; }
+        .logo-icon { width:44px; height:44px; background:var(--red); border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:Georgia, serif; font-size:1.4rem; }
+        .nav-links { display:flex; list-style:none; gap:6px; } .nav-links a { color:#ccc; text-decoration:none; padding:10px 16px; border-radius:6px; }
+        .nav-links a:hover, .nav-links a.active { color:#fff; background:rgba(183,28,28,0.25); }
+        .hamburger { display:none; } @media(max-width:768px){ .nav-links { position:fixed; right:-100%; top:0; width:280px; height:100vh; background:#1a1a1a; flex-direction:column; padding:100px 24px; } .nav-links.open{right:0;} .hamburger{display:flex; flex-direction:column; gap:6px;} }
+        .section { padding:80px 20px; } .container { max-width:1100px; margin:0 auto; }
+        .section-header { text-align:center; margin-bottom:56px; } .section-header h2 { color:#fff; font-family:Georgia,serif; font-size:2.2rem; }
+        .section-header h2::after { content:''; display:block; width:60px; height:3px; background:var(--red); margin:14px auto 0; }
+        .dojang-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(280px,1fr)); gap:24px; }
+        .dojang-card { background:#1e1e1e; border-radius:var(--radius); padding:24px; border:1px solid #2a2a2a; position:relative; transition:var(--transition); }
+        .dojang-card:hover { border-color:var(--red); box-shadow:0 6px 20px rgba(0,0,0,0.3); }
+        .dojang-card .status { position:absolute; top:20px; right:20px; width:12px; height:12px; border-radius:50%; background:#4caf50; animation:statusPulse 2s infinite; }
+        @keyframes statusPulse { 0%,100%{box-shadow:0 0 10px rgba(76,175,80,0.6);} 50%{box-shadow:0 0 20px rgba(76,175,80,1);} }
+        .dojang-name { font-family:Georgia,serif; color:#fff; font-size:1.2rem; }
+        .dojang-lokasi { color:var(--gold-light); font-size:0.85rem; margin-bottom:14px; }
+        .info-row { display:flex; gap:10px; color:#bbb; font-size:0.9rem; margin-bottom:8px; }
+        .footer { background:#0d0d0d; padding:48px 20px; text-align:center; } .footer-links { display:flex; justify-content:center; gap:20px; list-style:none; } .footer-links a { color:#888; text-decoration:none; }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-inner">
+            <a href="index.html" class="nav-logo"><div class="logo-icon">合</div><div>Hapkido <span>Kubu Raya</span></div></a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="tentang.html">Tentang Kami</a></li>
+                <li><a href="berita.html">Berita</a></li>
+                <li><a href="dojang.html" class="active">Daftar Dojang</a></li>
+                <li><a href="kontak.html" class="btn-nav">Kontak</a></li>
+            </ul>
+            <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+        </div>
+    </nav>
+
+    <main style="padding-top:100px;">
+        <section class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Daftar Dojang</h2>
+                    <p style="color:#aaa;">Temukan dojang Hapkido terdekat di wilayah Kubu Raya.</p>
+                </div>
+                <div class="dojang-grid">
+                    <div class="dojang-card"><div class="status"></div><div class="dojang-name">Dojang Pusat Sungai Raya</div><div class="dojang-lokasi">🏛️ Kec. Sungai Raya</div><div class="info-row">📍 Jl. Adi Sucipto No.45</div><div class="info-row">🕐 Senin & Rabu, 16:00-18:00</div><div class="info-row">👤 Pelatih: Bp. Dedi Kurniawan (Dan V)</div></div>
+                    <div class="dojang-card"><div class="status"></div><div class="dojang-name">Dojang Rasau Jaya</div><div class="dojang-lokasi">🏛️ Kec. Rasau Jaya</div><div class="info-row">📍 Jl. Pasar Rasau Jaya</div><div class="info-row">🕐 Selasa & Kamis, 15:30-17:30</div><div class="info-row">👤 Pelatih: Bp. Hendra Gunawan (Dan III)</div></div>
+                    <div class="dojang-card"><div class="status"></div><div class="dojang-name">Dojang Kuala Mandor</div><div class="dojang-lokasi">🏛️ Kec. Kuala Mandor B</div><div class="info-row">📍 Gedung Pemuda, Jl. Raya Kuala Mandor</div><div class="info-row">🕐 Jumat & Sabtu, 16:00-18:00</div><div class="info-row">👤 Pelatih: Bp. Joko Susilo (Dan III)</div></div>
+                    <div class="dojang-card"><div class="status"></div><div class="dojang-name">Dojang Terentang</div><div class="dojang-lokasi">🏛️ Kec. Terentang</div><div class="info-row">📍 Balai Desa Terentang</div><div class="info-row">🕐 Minggu, 08:00-11:00</div><div class="info-row">👤 Pelatih: Bp. Ahmad Rizali (Dan IV)</div></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-logo">Hapkido Kubu Raya</div>
+        <ul class="footer-links"><li><a href="index.html">Beranda</a></li><li><a href="tentang.html">Tentang</a></li><li><a href="berita.html">Berita</a></li><li><a href="dojang.html">Dojang</a></li><li><a href="kontak.html">Kontak</a></li></ul>
+        <p class="copyright">&copy; 2026 Hapkido Kubu Raya.</p>
+    </footer>
+    <script>
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+        hamburger.addEventListener('click', () => { hamburger.classList.toggle('active'); navLinks.classList.toggle('open'); });
+        navLinks.querySelectorAll('a').forEach(l => l.addEventListener('click', () => { hamburger.classList.remove('active'); navLinks.classList.remove('open'); }));
+    </script>
+</body>
+</html>

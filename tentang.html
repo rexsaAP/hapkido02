@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tentang Kami | Hapkido Kubu Raya</title>
+    <style>
+        /* Salin seluruh CSS dari index.html di atas (mulai dari :root hingga @media) */
+        /* Untuk menjaga halaman ini berfungsi mandiri, silakan copy-paste blok <style> lengkap dari index.html */
+        /* --- AWAL COPY CSS --- */
+        :root {
+            --red: #b71c1c; --red-dark: #7f0000; --red-light: #f05545; --black: #1a1a1a;
+            --dark-gray: #2c2c2c; --white: #fafafa; --gold: #c9a84c; --gold-light: #e0c878;
+            --text: #e0e0e0; --text-dark: #333; --shadow-sm: 0 2px 8px rgba(0,0,0,0.15);
+            --shadow-md: 0 6px 20px rgba(0,0,0,0.25); --shadow-lg: 0 12px 32px rgba(0,0,0,0.35);
+            --radius: 12px; --radius-sm: 8px; --transition: 0.3s ease;
+            --font-heading: 'Georgia', 'Times New Roman', serif;
+            --font-body: 'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif;
+        }
+        * { margin:0; padding:0; box-sizing:border-box; }
+        html { scroll-behavior:smooth; scroll-padding-top:80px; }
+        body { font-family: var(--font-body); background-color: var(--black); color: var(--text); line-height: 1.7; overflow-x: hidden; }
+        .navbar { position:fixed; top:0; left:0; width:100%; z-index:1000; background: rgba(26,26,26,0.92); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom:2px solid var(--red-dark); transition: var(--transition); padding:0 20px; }
+        .navbar.scrolled { background: rgba(20,20,20,0.97); box-shadow: var(--shadow-md); }
+        .navbar-inner { max-width:1200px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; height:72px; }
+        .nav-logo { display:flex; align-items:center; gap:12px; text-decoration:none; color:var(--white); font-weight:700; font-size:1.2rem; letter-spacing:0.5px; }
+        .logo-icon { width:44px; height:44px; background:var(--red); border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:var(--font-heading); font-weight:bold; font-size:1.4rem; color:#fff; flex-shrink:0; box-shadow:0 0 0 3px var(--red-dark), 0 0 16px rgba(183,28,28,0.5); }
+        .nav-logo-text span { display:block; font-size:0.7rem; color:var(--gold-light); letter-spacing:2px; text-transform:uppercase; }
+        .nav-links { display:flex; list-style:none; gap:6px; align-items:center; }
+        .nav-links a { color:#ccc; text-decoration:none; padding:10px 16px; border-radius:6px; transition:var(--transition); font-weight:500; font-size:0.95rem; letter-spacing:0.3px; white-space:nowrap; }
+        .nav-links a:hover, .nav-links a.active { color:#fff; background:rgba(183,28,28,0.25); }
+        .nav-links a.btn-nav { background:var(--red); color:#fff; padding:10px 20px; border-radius:20px; font-weight:600; }
+        .nav-links a.btn-nav:hover { background:var(--red-light); box-shadow:0 0 20px rgba(183,28,28,0.5); }
+        .hamburger { display:none; flex-direction:column; cursor:pointer; gap:6px; padding:8px; background:none; border:none; }
+        .hamburger span { width:28px; height:3px; background:#fff; border-radius:3px; transition:var(--transition); }
+        .hamburger.active span:nth-child(1) { transform:rotate(45deg) translate(6px,6px); }
+        .hamburger.active span:nth-child(2) { opacity:0; }
+        .hamburger.active span:nth-child(3) { transform:rotate(-45deg) translate(6px,-6px); }
+        .section { padding:80px 20px; }
+        .section-dark { background: var(--dark-gray); }
+        .container { max-width:1100px; margin:0 auto; }
+        .section-header { text-align:center; margin-bottom:56px; }
+        .section-header .label { display:inline-block; color:var(--gold-light); letter-spacing:3px; text-transform:uppercase; font-size:0.8rem; margin-bottom:8px; }
+        .section-header h2 { font-family:var(--font-heading); font-size:clamp(1.8rem,3.5vw,2.6rem); color:#fff; margin-bottom:12px; position:relative; }
+        .section-header h2::after { content:''; display:block; width:60px; height:3px; background:var(--red); margin:14px auto 0; border-radius:3px; }
+        .section-header p { color:#aaa; max-width:550px; margin:0 auto; }
+        .tabs-nav { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-bottom:40px; }
+        .tab-btn { padding:12px 22px; background:transparent; border:2px solid #444; color:#bbb; border-radius:30px; cursor:pointer; font-weight:600; letter-spacing:0.4px; transition:var(--transition); font-size:0.9rem; }
+        .tab-btn:hover { border-color:var(--red); color:#fff; }
+        .tab-btn.active { background:var(--red); border-color:var(--red); color:#fff; box-shadow:0 4px 16px rgba(183,28,28,0.35); }
+        .tab-content { display:none; animation:fadeInUp 0.5s ease; }
+        .tab-content.active { display:block; }
+        .sejarah-grid { display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:center; }
+        .sejarah-img { background:linear-gradient(135deg,#2a2a2a,#1a1a1a); border-radius:var(--radius); aspect-ratio:4/3; display:flex; align-items:center; justify-content:center; border:2px solid #333; position:relative; }
+        .sejarah-img .placeholder { font-size:5rem; opacity:0.3; color:var(--red); }
+        .sejarah-img .caption { position:absolute; bottom:16px; left:50%; transform:translateX(-50%); background:rgba(0,0,0,0.7); padding:6px 16px; border-radius:20px; font-size:0.8rem; color:#aaa; }
+        .sejarah-text h3 { font-family:var(--font-heading); color:#fff; font-size:1.5rem; margin-bottom:16px; }
+        .sejarah-text p { color:#bbb; margin-bottom:12px; font-size:0.95rem; }
+        .sejarah-text .highlight { color:var(--gold-light); font-weight:600; }
+        .logo-display { text-align:center; padding:30px; }
+        .logo-circle { width:180px; height:180px; border-radius:50%; background:linear-gradient(135deg,#1a1a1a,#2a2a2a); border:3px solid var(--red); margin:0 auto 20px; display:flex; align-items:center; justify-content:center; font-family:var(--font-heading); font-size:4rem; color:var(--red-light); box-shadow:0 0 40px rgba(183,28,28,0.3); position:relative; }
+        .logo-circle::after { content:'합기도'; position:absolute; bottom:24px; font-size:1.2rem; letter-spacing:4px; color:var(--gold-light); }
+        .logo-meaning { color:#bbb; max-width:500px; margin:0 auto; font-size:0.9rem; }
+        .logo-meaning strong { color:var(--gold-light); }
+        .struktur-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px,1fr)); gap:20px; text-align:center; }
+        .struktur-card { background:#222; border-radius:var(--radius); padding:28px 20px; border:1px solid #333; transition:var(--transition); }
+        .struktur-card:hover { border-color:var(--red); transform:translateY(-4px); box-shadow:var(--shadow-md); }
+        .struktur-card.top { border-color:var(--gold); background:#1a1a1a; }
+        .struktur-card .avatar { width:70px; height:70px; border-radius:50%; background:#333; margin:0 auto 14px; display:flex; align-items:center; justify-content:center; font-size:2rem; color:var(--gold-light); border:2px solid #555; }
+        .struktur-card.top .avatar { border-color:var(--gold); background:#1a1000; width:80px; height:80px; font-size:2.4rem; }
+        .struktur-card h4 { color:#fff; font-size:1rem; margin-bottom:4px; }
+        .struktur-card .jabatan { color:var(--red-light); font-weight:600; font-size:0.85rem; }
+        .struktur-card .dan { color:var(--gold-light); font-size:0.8rem; margin-top:2px; }
+        .visi-misi-grid { display:grid; grid-template-columns:1fr 1fr; gap:30px; }
+        .visi-box, .misi-box { background:#1e1e1e; border-radius:var(--radius); padding:32px 28px; border-left:4px solid var(--red); transition:var(--transition); }
+        .misi-box { border-left-color:var(--gold); }
+        .visi-box h3, .misi-box h3 { font-family:var(--font-heading); color:#fff; font-size:1.4rem; margin-bottom:16px; display:flex; align-items:center; gap:10px; }
+        .visi-box p { color:#bbb; font-size:0.95rem; font-style:italic; }
+        .misi-box ul { list-style:none; padding:0; }
+        .misi-box ul li { color:#bbb; padding:8px 0; border-bottom:1px solid #2a2a2a; font-size:0.95rem; display:flex; align-items:flex-start; gap:10px; }
+        .misi-box ul li::before { content:'✓'; color:var(--gold-light); font-weight:bold; flex-shrink:0; }
+        @keyframes fadeInUp { from { opacity:0; transform:translateY(30px); } to { opacity:1; transform:translateY(0); } }
+        .footer { background:#0d0d0d; padding:48px 20px 24px; border-top:2px solid #222; text-align:center; }
+        .footer .footer-logo { font-family:var(--font-heading); color:#fff; font-size:1.5rem; margin-bottom:8px; }
+        .footer .footer-sub { color:var(--gold-light); letter-spacing:2px; font-size:0.8rem; margin-bottom:20px; }
+        .footer .footer-links { display:flex; flex-wrap:wrap; justify-content:center; gap:20px; list-style:none; margin-bottom:20px; }
+        .footer .footer-links a { color:#888; text-decoration:none; font-size:0.9rem; }
+        .footer .footer-links a:hover { color:#fff; }
+        .footer .copyright { color:#555; font-size:0.8rem; }
+        @media (max-width:768px) {
+            .nav-links { position:fixed; top:0; right:-100%; width:280px; height:100vh; background:#1a1a1a; flex-direction:column; padding:100px 24px 40px; gap:4px; transition:var(--transition); box-shadow:var(--shadow-lg); border-left:2px solid var(--red-dark); }
+            .nav-links.open { right:0; }
+            .nav-links a { display:block; padding:14px 16px; font-size:1rem; border-radius:8px; }
+            .hamburger { display:flex; }
+            .sejarah-grid { grid-template-columns:1fr; }
+            .visi-misi-grid { grid-template-columns:1fr; }
+            .struktur-grid { grid-template-columns:repeat(auto-fit, minmax(150px,1fr)); }
+        }
+        /* --- AKHIR COPY CSS --- */
+    </style>
+</head>
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="navbar-inner">
+            <a href="index.html" class="nav-logo">
+                <div class="logo-icon">合</div>
+                <div>Hapkido <span>Kubu Raya</span></div>
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="tentang.html" class="active">Tentang Kami</a></li>
+                <li><a href="berita.html">Berita</a></li>
+                <li><a href="dojang.html">Daftar Dojang</a></li>
+                <li><a href="kontak.html" class="btn-nav">Kontak</a></li>
+            </ul>
+            <button class="hamburger" id="hamburger" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <main style="padding-top: 100px;">
+        <section class="section section-dark">
+            <div class="container">
+                <div class="section-header">
+                    <div class="label">Mengenal Lebih Dekat</div>
+                    <h2>Tentang Kami</h2>
+                    <p>Informasi lengkap mengenai organisasi Hapkido Kubu Raya, dari sejarah hingga visi misi kami.</p>
+                </div>
+                <div class="tabs-nav">
+                    <button class="tab-btn active" data-tab="sejarah">📜 Sejarah</button>
+                    <button class="tab-btn" data-tab="logo">🛡️ Logo</button>
+                    <button class="tab-btn" data-tab="struktur">👥 Struktur Organisasi</button>
+                    <button class="tab-btn" data-tab="visimisi">🎯 Visi & Misi</button>
+                </div>
+                <div class="tab-content active" id="tab-sejarah">
+                    <div class="sejarah-grid">
+                        <div class="sejarah-img"><span class="placeholder">🥋</span><span class="caption">Hapkido Kubu Raya</span></div>
+                        <div class="sejarah-text">
+                            <h3>Sejarah Hapkido di Kubu Raya</h3>
+                            <p><span class="highlight">Hapkido (합기도)</span> adalah seni bela diri asal Korea yang didirikan oleh <strong>Choi Yong-sul</strong>. Di Kubu Raya, Hapkido mulai berkembang sejak tahun <strong>2010</strong> melalui inisiatif praktisi lokal.</p>
+                            <p>Dojang pertama dibuka di kawasan Sungai Raya, dan kini telah berkembang ke beberapa titik di seluruh Kabupaten Kubu Raya. Organisasi ini berafiliasi dengan federasi nasional dan aktif mengadakan pelatihan rutin serta kejuaraan.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="tab-content" id="tab-logo">
+                    <div class="logo-display">
+                        <div class="logo-circle">合</div>
+                        <p class="logo-meaning"><strong>Makna Logo:</strong> Lingkaran merah melambangkan semangat & keberanian. Karakter "合" berarti harmoni. Warna emas melambangkan keunggulan & integritas.</p>
+                    </div>
+                </div>
+                <div class="tab-content" id="tab-struktur">
+                    <div class="struktur-grid">
+                        <div class="struktur-card top"><div class="avatar">👤</div><h4>Bapak Ahmad Rizali</h4><div class="jabatan">Ketua Umum</div><div class="dan">Dan IV</div></div>
+                        <div class="struktur-card"><div class="avatar">👤</div><h4>Ibu Siti Nurhaliza</h4><div class="jabatan">Sekretaris</div><div class="dan">Dan II</div></div>
+                        <div class="struktur-card"><div class="avatar">👤</div><h4>Bapak Joko Susilo</h4><div class="jabatan">Bendahara</div><div class="dan">Dan III</div></div>
+                        <div class="struktur-card"><div class="avatar">👤</div><h4>Bapak Dedi Kurniawan</h4><div class="jabatan">Pelatih Kepala</div><div class="dan">Dan V</div></div>
+                        <div class="struktur-card"><div class="avatar">👤</div><h4>Bapak Hendra Gunawan</h4><div class="jabatan">Koordinator Dojang</div><div class="dan">Dan III</div></div>
+                        <div class="struktur-card"><div class="avatar">👤</div><h4>Ibu Dewi Sartika</h4><div class="jabatan">Humas & Media</div><div class="dan">Dan II</div></div>
+                    </div>
+                </div>
+                <div class="tab-content" id="tab-visimisi">
+                    <div class="visi-misi-grid">
+                        <div class="visi-box"><h3>🎯 Visi</h3><p>"Menjadi organisasi Hapkido terdepan di Kalimantan Barat yang melahirkan pesilat tangguh, berkarakter, dan berprestasi."</p></div>
+                        <div class="misi-box"><h3>📋 Misi</h3><ul>
+                            <li>Menyelenggarakan pelatihan berkualitas di seluruh dojang.</li>
+                            <li>Membina mental, disiplin, dan sportivitas anggota.</li>
+                            <li>Mengikuti dan menyelenggarakan kejuaraan secara berkala.</li>
+                            <li>Menjalin kerja sama dengan federasi nasional/internasional.</li>
+                            <li>Mempromosikan Hapkido sebagai gaya hidup sehat.</li>
+                        </ul></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-logo">Hapkido Kubu Raya</div>
+        <div class="footer-sub">Harmoni • Energi • Jalan Hidup</div>
+        <ul class="footer-links">
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="tentang.html">Tentang Kami</a></li>
+            <li><a href="berita.html">Berita</a></li>
+            <li><a href="dojang.html">Daftar Dojang</a></li>
+            <li><a href="kontak.html">Kontak</a></li>
+        </ul>
+        <p class="copyright">&copy; 2026 Hapkido Kubu Raya.</p>
+    </footer>
+
+    <script>
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navLinks.classList.toggle('open');
+        });
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navLinks.classList.remove('open');
+            });
+        });
+
+        // Tab functionality
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const tabContents = document.querySelectorAll('.tab-content');
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                tabBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                tabContents.forEach(tc => tc.classList.remove('active'));
+                const target = document.getElementById('tab-' + btn.dataset.tab);
+                if(target) target.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>
